@@ -1,5 +1,13 @@
 const revealElements = document.querySelectorAll(".reveal");
 
+revealElements.forEach((el) => {
+  const siblings = [...el.parentElement.querySelectorAll(".reveal")];
+  const idx = siblings.indexOf(el);
+  if (idx > 0) {
+    el.style.transitionDelay = `${idx * 110}ms`;
+  }
+});
+
 if ("IntersectionObserver" in window) {
   const revealObserver = new IntersectionObserver((entries, observer) => {
     entries.forEach((entry) => {
